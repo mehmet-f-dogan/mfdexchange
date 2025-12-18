@@ -1,0 +1,34 @@
+serve:
+  public:
+    base_url: http://localhost:4433/
+    port: 4433
+  admin:
+    base_url: http://localhost:4434/
+    port: 4434
+
+selfservice:
+  default_browser_return_url: http://127.0.0.1:4455/
+
+  methods:
+    password:
+      enabled: true
+      config:
+        haveibeenpwned_enabled: false
+        ignore_network_errors: true
+        max_breaches: 0
+        min_password_length: 6
+        identifier_similarity_check_enabled: false
+
+  flows:
+    login:
+      ui_url: http://127.0.0.1:4455/login
+      lifespan: 10m
+
+    registration:
+      lifespan: 10m
+      ui_url: http://127.0.0.1:4455/registration
+
+identity:
+  schemas:
+    - id: default
+      url: file:///etc/kratos/identity.schema.json
